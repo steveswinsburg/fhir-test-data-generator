@@ -16,6 +16,10 @@ class HealthConnectPractitionerGenerator(BaseResourceGenerator):
         ("R", "Retired"),
     ]
 
+    RETIRED_HI_SERVICES_STATUS_CODE = "R"
+    DEACTIVATED_HI_SERVICES_STATUS_CODE = "D"
+    INACTIVE_HI_SERVICES_STATUS_CODES = {RETIRED_HI_SERVICES_STATUS_CODE, DEACTIVATED_HI_SERVICES_STATUS_CODE}
+
     def random_hi_services_status(self):
         return self.context.random.choice(self.HI_SERVICES_STATUS_CHOICES)
 
@@ -143,6 +147,11 @@ class HealthConnectPractitionerGenerator(BaseResourceGenerator):
         if active:
             practitioner["active"] = ctx.bool_value(active)
 
+        # A retired or deactivated HPI-I identifier means the practitioner record itself must be
+        # inactive, regardless of whatever the CSV "active" column says.
+        if hpii_status_code in self.INACTIVE_HI_SERVICES_STATUS_CODES:
+            practitioner["active"] = False
+
         gender_identity_code = ctx.csv_value(row, "genderIdentity.code")
         gender_identity_display = ctx.csv_value(row, "genderIdentity.display")
         if gender_identity_code and gender_identity_display:
@@ -185,7 +194,8 @@ class HealthConnectPractitionerGenerator(BaseResourceGenerator):
         phone = ctx.faker.phone_number()
         email = f"{given_name}.{family_name}@example.com".lower().replace(" ", "")
         status_code, status_display = self.random_hi_services_status()
-        active_value = self.random_active_or_none()
+        # A retired or deactivated HPI-I identifier means the practitioner record itself must be inactive.
+        active_value = False if status_code in self.INACTIVE_HI_SERVICES_STATUS_CODES else self.random_active_or_none()
         birth_date = ctx.faker.date_of_birth(minimum_age=25, maximum_age=70).isoformat()
 
         if gender == "male":
