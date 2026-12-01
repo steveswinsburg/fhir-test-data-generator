@@ -2,8 +2,8 @@
 A generator for producing FHIR resources from either CSV data or bulk synthetic data with IG support.
 
 ## Prerequisites
-Python 3
-Java (required for FHIR validator execution)
+- Python 3
+- Java (17+) (only required for FHIR validator execution)
 
 ## Installation
 
@@ -16,15 +16,13 @@ pip3 install -r requirements.txt
 Running the script will generate resources based on the selected IG, type, and mode.
 Generated resources will be written to the selected IG output directory.
 
-The CLI now supports subcommands:
+The CLI supports subcommands:
 
 `python3 generate.py generate ...` to run generation
 
 `python3 generate.py list [--ig <ig>]` to inspect supported IGs and resource types
 
 `python3 generate.py doctor` to validate the expected input/output folder layout
-
-Backward compatibility is preserved, so existing commands without the `generate` subcommand still work.
 
 ### CSV mode
 
