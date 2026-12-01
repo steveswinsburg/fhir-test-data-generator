@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="ftdg.png" alt="logo" width="420">
+</p>
+
 # fhir-test-data-generator
 A generator for producing FHIR resources from either CSV data or bulk synthetic data with IG support.
 
