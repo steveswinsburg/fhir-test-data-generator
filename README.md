@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="ftdg.png" alt="logo" width="420">
+  <img src="ftdg.png" alt="logo" width="800">
 </p>
 
 # fhir-test-data-generator
